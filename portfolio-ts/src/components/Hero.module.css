@@ -1,0 +1,104 @@
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap:48px;
+    color:#fff;
+    background-color: #1d4ed8;
+    background-image: radial-gradient(rgba(255,255,255,0.22) 2px, transparent 2px);
+    background-size: 30px 30px;
+}
+.glow{
+    position: absolute;
+    inset : 0;
+    pointer-events: none;
+    background-image: radial-gradient(white 2.5px, transparent 2.5px);
+    background-size: 30px 30px;
+    mask-image: radial-gradient(220px at var(--x, 70%) var(--y, 40%), black, transparent);
+}
+.content{
+    position: relative;
+    flex: 999 1 560px;
+}
+.label {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+}
+.title {
+    margin: 24px 0 40px;
+    font-size: clamp(52px, 11vw, 148px);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+}
+.title span{
+    display: block;
+    animation: blurIn 0.9s ease both;
+}
+.title span:last-child {
+    color: #bfdbfe;
+    animation-delay: 0.2s;
+}
+.desc {
+    font-size: 22px;
+}
+
+.visual{
+    position: relative;
+    flex: 1 1 300px;
+}
+
+.codeCard, .colorCard{
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 30px 60px rgba(15, 23, 42, 0.4);
+    animation: float 6s ease-in-out infinite alternate;
+}
+.codeCard{
+    background-color: #0f172a;
+    font-family: monospace;
+    line-height: 2;
+    rotate: 3deg;
+}
+.colorCard {
+    width: fit-content;
+    margin-top: -8px;
+    position: relative;
+    background:white;
+    color: #0f172a;
+    rotate: -6deg;
+    animation-delay: -3s;
+}
+
+.colorCard strong {
+    font-size: 56px;
+}
+.chips {
+    display: flex;
+    gap: 10px;
+}
+.chips span {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #1d4ed8;
+}
+.chips span:nth-child(2) { background: #60a5fa; }
+.chips span:nth-child(3) { background: #dbeafe; }
+.chips span:nth-child(4) { background: #0f172a; }
+
+@keyframes blurIn {
+    from {
+        opacity: 0;
+        filter: blur(16px);
+        transform: translateY(-30px);
+    }
+}
+@keyframes float {
+    to {
+        translate: 0 -20px;
+    }
+}

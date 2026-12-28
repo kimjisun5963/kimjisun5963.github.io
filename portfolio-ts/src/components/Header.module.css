@@ -1,0 +1,23 @@
+.header{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 28px 8%;
+    color: white;
+}
+.nav { 
+    display: flex; 
+    gap: 24px; 
+}
+.nav a:hover { 
+    color: #bfdbfe; 
+}
+
+.nav ul {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
