@@ -1,0 +1,57 @@
+.about{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+    background: white;
+}
+.intro{
+    flex: 1 1 300px;
+}
+.intro h2{
+    font-size: 72px;
+    margin-bottom: 20px;
+}
+.intro p{
+    color: #475569;
+    line-height: 1.9;
+}
+
+.detail{
+    flex: 2 1 480px;
+}
+.stats{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 56px;
+    margin-bottom: 36px;
+    list-style: none;
+}
+.stats strong{
+    font-size: 64px;
+    color:#1d4ed8;
+}
+.stats span{
+    font-size: 24px;
+    font-weight: 700;
+}
+.stats p { color: #475569; }
+
+.careers {
+    list-style: none;
+    border-top: 2px solid #2563eb;
+}
+.careers li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+    padding: 24px 0;
+    border-bottom: 1px solid #cbd5e1;
+}
+.careers li > strong {
+    width: 120px;
+    color: #2563eb;
+}
+.careers p {
+    margin-top: 6px;
+    color: #475569; 
+}

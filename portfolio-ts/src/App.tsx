@@ -1,6 +1,7 @@
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
+import About from "./components/About";
 
 function App(){
   return (
@@ -9,7 +10,7 @@ function App(){
       <main>
         <Hero/>
         <Marquee/>
-        <section id="about"><h2>About</h2></section>
+        <About/>
         <section id="work"><h2>Work</h2></section>
         <section id="contact"><h2>Contact</h2></section>
       </main>
