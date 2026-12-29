@@ -1,0 +1,70 @@
+.heading{
+    font-size: 72px;
+    margin-bottom: 28px;
+}
+.tabs{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+}
+.tab{
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-white);
+    color : var(--color-text-tab);
+    font: inherit;
+    cursor: pointer;
+}
+.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap : 28px;
+    list-style: none;
+}
+.card{
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--color-white);
+}
+.card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px at var(--x) var(--y), rgba(96, 165, 250, 0.45), transparent 70%);
+}
+.card:hover::after{
+    opacity: 1;
+}
+.thumb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    font-size: 40px;
+    font-weight: 800;
+}
+.info {
+    padding: 20px 24px 24px;
+}
+.info p{
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--color-text-sub);
+}

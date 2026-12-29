@@ -3,8 +3,8 @@
     margin-top: 32px;
     padding: 14px 28px;
     border-radius: 9999px;
-    background-color: #fff;
-    color: #1d4ed8;
+    background-color: var(--color-white);
+    color: var(--color-primary);
     font-weight: 800;
     transition: transform 0.3s, box-shadow 0.3s;
 }

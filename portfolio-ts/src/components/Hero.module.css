@@ -7,7 +7,7 @@
     align-items: center;
     gap:48px;
     color:#fff;
-    background-color: #1d4ed8;
+    background-color: var(--color-primary);
     background-image: radial-gradient(rgba(255,255,255,0.22) 2px, transparent 2px);
     background-size: 30px 30px;
 }
@@ -15,7 +15,7 @@
     position: absolute;
     inset : 0;
     pointer-events: none;
-    background-image: radial-gradient(white 2.5px, transparent 2.5px);
+    background-image: radial-gradient(var(--color-white) 2.5px, transparent 2.5px);
     background-size: 30px 30px;
     mask-image: radial-gradient(220px at var(--x, 70%) var(--y, 40%), black, transparent);
 }
@@ -39,7 +39,7 @@
     animation: blurIn 0.9s ease both;
 }
 .title span:last-child {
-    color: #bfdbfe;
+    color: var(--color-sub);
     animation-delay: 0.2s;
 }
 .desc {
@@ -58,7 +58,7 @@
     animation: float 6s ease-in-out infinite alternate;
 }
 .codeCard{
-    background-color: #0f172a;
+    background-color: var(--color-text);
     font-family: monospace;
     line-height: 2;
     rotate: 3deg;
@@ -67,8 +67,8 @@
     width: fit-content;
     margin-top: -8px;
     position: relative;
-    background:white;
-    color: #0f172a;
+    background:var(--color-white);
+    color: var(--color-text);
     rotate: -6deg;
     animation-delay: -3s;
 }
@@ -84,11 +84,11 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: #1d4ed8;
+    background: var(--color-primary);
 }
-.chips span:nth-child(2) { background: #60a5fa; }
-.chips span:nth-child(3) { background: #dbeafe; }
-.chips span:nth-child(4) { background: #0f172a; }
+.chips span:nth-child(2) { background: var(--color-accent); }
+.chips span:nth-child(3) { background: var(--color-sub-light); }
+.chips span:nth-child(4) { background: var(--color-text); }
 
 @keyframes blurIn {
     from {

@@ -1,0 +1,18 @@
+:root {
+  /* 메인 */
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #2563eb;
+
+  /* 서브 */
+  --color-sub: #bfdbfe;
+  --color-sub-light: #dbeafe;
+  --color-accent: #60a5fa;
+
+  /* 기본 */
+  --color-bg: #f8fafc;
+  --color-white: #ffffff;
+  --color-text: #0f172a;
+  --color-text-tab : #334155;
+  --color-text-sub: #475569;
+  --color-border: #cbd5e1;
+}

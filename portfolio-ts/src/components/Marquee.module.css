@@ -2,7 +2,7 @@
     overflow: hidden;
     padding:26px 0;
     background: #0f172a;
-    color: #fff;
+    color: var(--color-white);
     white-space: nowrap;
 }
 .track{

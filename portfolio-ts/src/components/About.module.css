@@ -2,7 +2,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 64px;
-    background: white;
+    background: var(--color-white);
 }
 .intro{
     flex: 1 1 300px;
@@ -12,7 +12,7 @@
     margin-bottom: 20px;
 }
 .intro p{
-    color: #475569;
+    color: var(--color-text-sub);
     line-height: 1.9;
 }
 
@@ -28,17 +28,19 @@
 }
 .stats strong{
     font-size: 64px;
-    color:#1d4ed8;
+    color: var(--color-primary);
 }
 .stats span{
     font-size: 24px;
     font-weight: 700;
 }
-.stats p { color: #475569; }
+.stats p {
+    color: var(--color-text-sub);
+}
 
 .careers {
     list-style: none;
-    border-top: 2px solid #2563eb;
+    border-top: 2px solid var(--color-primary-hover);
 }
 .careers li {
     display: flex;
@@ -49,9 +51,9 @@
 }
 .careers li > strong {
     width: 120px;
-    color: #2563eb;
+    color: var(--color-primary);
 }
 .careers p {
     margin-top: 6px;
-    color: #475569; 
+    color: var(--color-text-sub);
 }
