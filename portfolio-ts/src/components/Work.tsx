@@ -1,14 +1,16 @@
 import { useState } from "react";
 import type { MouseEvent } from "react";
-import { works } from "../data/works";
+import Modal from "./Modal";
+import { works as WorkItem } from "../data/works";
 import styles from "./Work.module.css";
 
 const tabs = ["전체", "Web", "Editorial", "Content", "Study"];
 
 function Work() {
   const [filter, setFilter] = useState("전체");
+  const [selected, setSelected] = useState<WorkItem | null>(null);
 
-  const filtered = works.filter(
+  const filtered = WorkItem.filter(
     (work) => filter === "전체" || work.category === filter
   );
 
@@ -37,7 +39,7 @@ function Work() {
 
       <ul className={styles.grid}>
         {filtered.map((work) => (
-          <li key={work.id} className={styles.card} onMouseMove={handleMove}>
+          <li key={work.id} className={styles.card} onMouseMove={handleMove} onClick={() => setSelected(work)}>
             <div
               className={styles.thumb}
               style={{ background: work.color, color: work.textColor }}
@@ -45,12 +47,17 @@ function Work() {
               {work.category}
             </div>
             <div className={styles.info}>
-              <h3>{work.title}</h3>
+              <h3>
+                <button type="button" className={styles.title}>
+                  {work.title}
+                </button>
+              </h3>
               <p>{work.desc}</p>
             </div>
           </li>
         ))}
       </ul>
+      {selected && <Modal work={selected} onClose={() => setSelected(null)}/>}
     </section>
   );
 }

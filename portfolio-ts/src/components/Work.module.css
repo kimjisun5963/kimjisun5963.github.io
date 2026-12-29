@@ -52,6 +52,14 @@
 .card:hover::after{
     opacity: 1;
 }
+.title{
+    border: 0;
+    background: 0;
+    font: inherit;
+    color: inherit;
+    padding: 0;
+    cursor: pointer;
+}
 .thumb {
     display: flex;
     justify-content: center;
