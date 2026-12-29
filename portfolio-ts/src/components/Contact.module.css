@@ -1,0 +1,32 @@
+.contact{
+    background:var(--color-text);
+    color: var(--color-white);
+}
+.contact h2{
+    font-size: 72px;
+    margin-bottom: 16px;
+}
+.message{
+    margin-bottom: 32px;
+    color: var(--color-border);
+}
+.contact .list{
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+}
+.contact .list li{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid #334155;
+}
+.contact .list li span{
+    width: 80px;
+    color: var(--color-sub);
+    font-weight: 700;
+}
+.contact .list li a:hover{
+    color: var(--color-accent);
+    text-decoration: underline;
+}

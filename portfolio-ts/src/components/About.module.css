@@ -22,7 +22,7 @@
 .stats{
     display: flex;
     flex-wrap: wrap;
-    gap: 56px;
+    gap: 36px;
     margin-bottom: 36px;
     list-style: none;
 }

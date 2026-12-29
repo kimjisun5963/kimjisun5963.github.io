@@ -3,6 +3,7 @@ import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
 import About from "./components/About";
 import Work from "./components/Work";
+import Contact from "./components/Contact";
 
 function App(){
   return (
@@ -13,7 +14,7 @@ function App(){
         <Marquee/>
         <About/>
         <Work/>
-        <section id="contact"><h2>Contact</h2></section>
+        <Contact/>
       </main>
     </>
   );
