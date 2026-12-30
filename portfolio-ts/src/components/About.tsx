@@ -9,8 +9,9 @@ const stats = [
 
 const careers = [
   { period: "현재 · 6개월", role: "웹디자이너", desc: "React 프로젝트, 리플렛 · 책자 · 포스터" },
-  { period: "1년+", role: "풀스택 개발자", desc: "디자인을 병행하며 개발 경험" },
-  { period: "5년+", role: "웹디자이너", desc: "HTML · CSS 퍼블리싱, 책자 · 리플렛 · 명함 · 로고" },
+  { period: "2024.09 ~ 2025.12", role: "㈜담아페이먼츠 개발팀", desc: "PHP 홈페이지 제작·유지보수, 결제 연동 페이지 디자인·퍼블리싱" },
+  { period: "2024", role: "KDT 풀스택 과정", desc: "팀프로젝트 최우수상" },
+  { period: "2018.03 ~ 2023.12", role: "㈜에프피하우스 디자인팀", desc: "웹·편집 디자인, 퍼블리싱" },
 ];
 
 function About(){

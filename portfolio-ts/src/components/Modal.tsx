@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import styles from "./Modal.module.css";
 import type { Work } from "../data/works";
 
@@ -8,6 +8,17 @@ type ModalProps = {
 };
 
 function Modal({ work, onClose }: ModalProps ){
+
+    const [page, setPage] = useState(0);
+    const images = work.images ?? [];
+    const isSlide = 
+        work.category === "Content" ||
+        work.title.startsWith("책자") ||
+        work.title === "달력";
+
+
+    const move = (step: number) =>
+        setPage((page + step + images.length) % images.length);
 
     //esc닫기
     useEffect(() => {
@@ -27,21 +38,40 @@ function Modal({ work, onClose }: ModalProps ){
             >
                 <p className={styles.category}>{work.category}</p>
                 <h3>{work.title}</h3>
+                {isSlide && images.length > 0 ? (
+                    <div className={styles.viewer}>
+                        <img src={images[page]} alt={`${work.title} ${page + 1}`}/>
+                        <div className={styles.pager}>
+                            <button type="button" onClick={() => move(-1)}>이전</button>
+                            <span>{page + 1} / {images.length}</span>
+                            <button type="button" onClick={() => move(1)}>다음</button>
+                        </div>
+                    </div>
+                ) : (
+                    <div className={styles.stack}>
+                        {images.map((src, i) => (
+                            <img key={src} src={src} alt={`${work.title} ${i + 1}`} loading="lazy"/>
+                        ))}
+                    </div>
+                )}
+
                 <div className={styles.text}>
                     <ul className={styles.list}>
-                        <li className={styles.listItem}>
-                            <span>문제</span>
-                            <span>[어떤 과제였나요]</span>
-                        </li>
-                        <li className={styles.listItem}>
-                            <span>내 역할</span>
-                            <span>[내가 맡은 부분]</span>
-                        </li>
-                        <li className={styles.listItem}>
-                            <span>결과</span>
-                            <span>[완성된 모습]</span>
-                        </li>
+                        {[["소개", work.intro], ["내 역할", work.role], ["결과", work.result ]]
+                            .filter(([, value]) => value)
+                            .map(([label, value]) => (
+                                <li key={label} className={styles.listItem}>
+                                    <span>{label}</span>
+                                    <span>{value}</span>
+                                </li> 
+                        ))}
                     </ul>
+                    {work.links?.map((link) => (
+                        <a key={link.url} href={link.url} target="_blank" rel="noreferrer"
+                        style={{ marginRight: 16, color: "var(--color-primary)"}}>
+                            {link.label} ↗
+                        </a>
+                    ))}
                 </div>
                 <button type="button" className={styles.close} onClick={onClose}>닫기</button>
             </div>
