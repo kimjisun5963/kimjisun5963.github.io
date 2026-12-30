@@ -39,12 +39,14 @@ function Work() {
 
       <ul className={styles.grid}>
         {filtered.map((work) => (
-          <li key={work.id} className={styles.card} onMouseMove={handleMove} onClick={() => setSelected(work)}>
-            <div
-              className={styles.thumb}
-              style={{ background: work.color, color: work.textColor }}
-            >
-              {work.category}
+          <li key={work.id} className={styles.item} onMouseMove={handleMove} onClick={() => setSelected(work)}>
+            <div className={styles.card}>
+              <div
+                className={styles.thumb}
+                style={{ background: work.color, color: work.textColor }}
+              >
+                {work.category}
+              </div>
             </div>
             <div className={styles.info}>
               <h3>

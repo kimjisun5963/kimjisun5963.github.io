@@ -37,7 +37,7 @@ function Hero(){
                 </div>
                 <div className={styles.colorCard}>
                     <strong>Aa</strong>
-                    <div className={styles.colorCard}>
+                    <div className={styles.chips}>
                         <span /><span /><span /><span />
                     </div>
                 </div>

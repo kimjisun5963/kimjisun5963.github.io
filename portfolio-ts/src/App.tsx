@@ -4,6 +4,7 @@ import Marquee from "./components/Marquee";
 import About from "./components/About";
 import Work from "./components/Work";
 import Contact from "./components/Contact";
+import ScrollTop from "./components/ScrollTop";
 
 function App(){
   return (
@@ -16,6 +17,7 @@ function App(){
         <Work/>
         <Contact/>
       </main>
+      <ScrollTop/>
     </>
   );
 }

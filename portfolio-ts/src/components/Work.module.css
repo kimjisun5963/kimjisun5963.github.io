@@ -30,15 +30,22 @@
     gap : 28px;
     list-style: none;
 }
+.item{
+    cursor: pointer;
+}
 .card{
+    width: 100%;
     position: relative;
     overflow: hidden;
     border-radius: 16px;
     background: var(--color-white);
 }
-.card:hover{
+.item:hover .card{
     transform: translateY(-6px);
     box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1);
+}
+.item:hover .card::after {
+    opacity: 1;
 }
 .card::after {
   content: "";
