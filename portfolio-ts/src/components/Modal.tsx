@@ -29,51 +29,63 @@ function Modal({ work, onClose }: ModalProps ){
         return () => window.removeEventListener("keydown", handleKey);
     }, [onClose]);
 
-    return(
+    return (
         <div className={styles.overlay} onClick={onClose}>
             <div className={styles.modal}
                 role="dialog"
                 aria-label="작업 상세"
                 onClick={(e) => e.stopPropagation()}
             >
-                <p className={styles.category}>{work.category}</p>
-                <h3>{work.title}</h3>
-                {isSlide && images.length > 0 ? (
-                    <div className={styles.viewer}>
-                        <img src={images[page]} alt={`${work.title} ${page + 1}`}/>
-                        <div className={styles.pager}>
-                            <button type="button" onClick={() => move(-1)}>이전</button>
-                            <span>{page + 1} / {images.length}</span>
-                            <button type="button" onClick={() => move(1)}>다음</button>
-                        </div>
-                    </div>
-                ) : (
-                    <div className={styles.stack}>
-                        {images.map((src, i) => (
-                            <img key={src} src={src} alt={`${work.title} ${i + 1}`} loading="lazy"/>
-                        ))}
-                    </div>
-                )}
+                {/* 헤더 */}
+                <header className={styles.header}>
+                    <p className={styles.category}>{work.category}</p>
+                    <h3>{work.title}</h3>
+                </header>
 
-                <div className={styles.text}>
-                    <ul className={styles.list}>
-                        {[["소개", work.intro], ["내 역할", work.role], ["결과", work.result ]]
-                            .filter(([, value]) => value)
-                            .map(([label, value]) => (
-                                <li key={label} className={styles.listItem}>
-                                    <span>{label}</span>
-                                    <span>{value}</span>
-                                </li> 
-                        ))}
-                    </ul>
-                    {work.links?.map((link) => (
-                        <a key={link.url} href={link.url} target="_blank" rel="noreferrer"
-                        style={{ marginRight: 16, color: "var(--color-primary)"}}>
-                            {link.label} ↗
-                        </a>
-                    ))}
+                {/* 컨텐츠 */}
+                <div className={styles.body}>
+                    {isSlide && images.length > 0 ? (
+                        <div className={styles.viewer}>
+                            <img src={images[page]} alt={`${work.title} ${page + 1}`} />
+                            <div className={styles.pager}>
+                                <button type="button" onClick={() => move(-1)}>이전</button>
+                                <span>{page + 1} / {images.length}</span>
+                                <button type="button" onClick={() => move(1)}>다음</button>
+                            </div>
+                        </div>
+                    ) : (
+                        <div className={styles.stack}>
+                            {images.map((src, i) => (
+                                <img key={src} src={src} alt={`${work.title} ${i + 1}`} loading="lazy" />
+                            ))}
+                        </div>
+                    )}
+
+                    <div className={styles.text}>
+                        <ul className={styles.list}>
+                            {[["소개", work.intro], ["내 역할", work.role], ["결과", work.result]]
+                                .filter(([, value]) => value)
+                                .map(([label, value]) => (
+                                    <li key={label} className={styles.listItem}>
+                                        <span>{label}</span>
+                                        <span>{value}</span>
+                                    </li>
+                                ))}
+                        </ul>
+                    </div>
                 </div>
-                <button type="button" className={styles.close} onClick={onClose}>닫기</button>
+
+                {/* 푸터 */}
+                <footer className={styles.footer}>
+                    <div className={styles.links}>
+                        {work.links?.map((link) => (
+                            <a key={link.url} href={link.url} target="_blank" rel="noreferrer">
+                                {link.label} ↗
+                            </a>
+                        ))}
+                    </div>
+                    <button type="button" className={styles.close} onClick={onClose}>닫기</button>
+                </footer>
             </div>
         </div>
     );
